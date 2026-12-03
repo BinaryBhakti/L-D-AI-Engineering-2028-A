@@ -1,0 +1,30 @@
+Captured from npm test. Custom tools executed in LangChain. Gemini replies and Tavily results were scripted.
+
+[tool] tavily_search executed
+[tool] tavily_search executed
+[tool] tavily_search executed
+[tool] tavily_search executed
+[tool] get_university_information executed
+[tool] get_university_information executed
+[tool] get_university_information executed
+[tool] get_university_information executed
+[tool] get_university_information executed
+[tool] get_university_information executed
+[tool] get_university_information executed
+[tool] get_total_expenses executed
+[tool] get_category_expenses executed
+[tool] get_expense_breakdown executed
+[tool] get_budget_status executed
+[tool] get_budget_status executed
+[tool] get_expense_breakdown executed
+[tool] get_budget_status executed
+[tool] get_category_expenses executed
+[tool] search_product executed
+[tool] filter_products executed
+[tool] check_stock executed
+[tool] filter_products executed
+[tool] search_product executed
+[tool] tavily_search executed
+[tool] filter_products executed
+[tool] filter_products executed
+[tool] tavily_search executed

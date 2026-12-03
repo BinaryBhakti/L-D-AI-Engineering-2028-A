@@ -60,3 +60,7 @@ SDK application → LangChain application → Search-enabled agent → Custom to
 Each problem includes a guided implementation section explaining what to use, why it is needed, and how to verify each milestone. The guides are intentionally not complete solutions. Use the starter data and API contracts, implement the logic yourself, and test each stage before proceeding.
 
 [Back to all weeks](../README.md)
+
+## Fork submission
+
+The [Week 1 solutions](solutions/README.md) contain all six Express endpoints, commands, and test evidence.

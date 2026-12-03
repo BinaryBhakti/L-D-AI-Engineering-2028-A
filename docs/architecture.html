@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering repository architecture</title>
+<style>
+  body { margin: 0 auto; max-width: 70rem; padding: 2rem 1rem 4rem; color: #182432; background: #f7f9fc; font: 1rem/1.55 system-ui, sans-serif; }
+  a { color: #075b98; }
+  nav, .map, .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  nav a, .map a, button { border: 1px solid #b1bfce; border-radius: .45rem; background: white; padding: .4rem .65rem; }
+  section { margin-top: 1.4rem; padding: 1rem; background: white; border: 1px solid #cfd9e2; border-radius: .65rem; }
+  h1, h2, h3 { line-height: 1.2; } h2 { margin-top: 0; }
+  :focus-visible { outline: 3px solid #086bb8; outline-offset: 3px; }
+  button, select, input { font: inherit; color: inherit; }
+  .flow span { border: 1px solid #b1bfce; border-radius: .45rem; padding: .35rem .6rem; }
+  .flow [aria-current] { color: white; background: #164f79; }
+  pre { overflow: auto; padding: .7rem; background: #eef3f8; }
+  dt { font-weight: 700; }
+  summary { cursor: pointer; }
+</style>
+<main>
+  <h1>AI Engineering repository architecture</h1>
+  <p>This course repository contains SDK and agent examples, a StudyPilot starter, and a Week 1 submission with six JSON APIs.</p>
+  <nav aria-label="Guide sections">
+    <a href="#map">System map</a><a href="#flows">Flows</a><a href="#permissions">Roles and privacy</a>
+    <a href="#limits">Limits and cost</a><a href="#code">Code map</a><a href="#run">Run and deploy</a>
+    <a href="#history">Change log</a><a href="#glossary">Glossary</a>
+  </nav>
+
+  <section id="map">
+    <h2>System map</h2>
+    <h3>Week 1 submission</h3>
+    <div class="map"><a href="../assignments/week-1/solutions/README.md">HTTP client</a> →
+      <a href="../assignments/week-1/solutions/app.js">Express and Zod</a> →
+      <a href="../assignments/week-1/solutions/server.js">Route handlers</a> →
+      <a href="#providers">Gemini and tools</a> → <a href="#flows">JSON response</a></div>
+    <details id="providers"><summary>Provider and tool boundaries</summary>
+      <ul>
+        <li>Support sends input and policy instructions through the native Gemini SDK.</li>
+        <li>Interview sends its rubric and candidate answer through LangChain ChatGoogle.</li>
+        <li>Career, helpdesk, expenses, and shopping use LangChain agents. Career and shopping can use Tavily. Helpdesk, expenses, and shopping can call their own read-only local tools.</li>
+      </ul>
+    </details>
+    <h3>Other coursework</h3>
+    <div class="map">
+      <a href="../notes/README.md">Course notes</a>
+      <a href="../studyPlanner/index.js">SDK and REST examples</a>
+      <a href="../agents/langChainLLM.js">Agent examples</a>
+      <a href="../level3/study-pilot-ai/README.md">StudyPilot React → Express → MongoDB</a>
+    </div>
+  </section>
+
+  <section id="flows">
+    <h2>Step through a request</h2>
+    <label for="flow">Assignment</label>
+    <select id="flow">
+      <option>Customer support</option><option>Interview feedback</option><option>Career research</option>
+      <option>University helpdesk</option><option>Expense assistant</option><option>Shopping advisor</option>
+    </select>
+    <ol class="flow" id="diagram" aria-label="Request steps"></ol>
+    <p id="step" aria-live="polite"></p>
+    <button id="back" type="button">Previous step</button>
+    <button id="next" type="button">Next step</button>
+    <p>Bad fields stop at validation with HTTP 400. Failed or empty AI output returns HTTP 502.</p>
+  </section>
+
+  <section id="permissions">
+    <h2>Roles, permissions, data and privacy</h2>
+    <ul>
+      <li>The local operator manages provider credentials and starts the API. Any caller on the host can submit requests. The server binds to loopback and has no user accounts.</li>
+      <li>The agents can read fictional policy, expense, and store records. Their tool definitions expose no mutation or purchase actions.</li>
+      <li>Validated request data is sent to Gemini. Career and shopping can send model-generated search queries to Tavily. Use synthetic data for testing and review the providers’ handling rules for real data.</li>
+      <li>Week 1 stores no conversation history. Server logs record route failures and tool names without copying request text or secrets. The committed test evidence uses synthetic requests.</li>
+      <li>The separate StudyPilot starter stores goals and plans in its configured MongoDB database and is designed for local single-user operation.</li>
+    </ul>
+  </section>
+
+  <section id="limits">
+    <h2>Limits and cost</h2>
+    <p>Express uses its default 100 KB JSON body limit. Agents have a 16-step recursion limit and Tavily can return up to five results per call. A single agent request may use multiple Gemini calls and searches. Provider usage and quotas apply to the keys you supply. Local scripted tests make no paid calls. Search offers and model outputs can vary, and catalogue availability and prices are fictional.</p>
+  </section>
+
+  <section id="code">
+    <h2>Searchable code map</h2>
+    <label for="filter">Filter by file or responsibility</label>
+    <input id="filter" type="search">
+    <ul id="files">
+      <li><a href="../assignments/week-1/solutions/server.js">solutions/server.js</a> — provider configuration, endpoint wiring and listener</li>
+      <li><a href="../assignments/week-1/solutions/app.js">solutions/app.js</a> — validation and HTTP response contracts</li>
+      <li><a href="../assignments/week-1/solutions/01-customer-support.js">solutions/01-customer-support.js</a> — SDK and retailer policies</li>
+      <li><a href="../assignments/week-1/solutions/02-interview-evaluator.js">solutions/02-interview-evaluator.js</a> — scoring rubric and LangChain invoke</li>
+      <li><a href="../assignments/week-1/solutions/03-career-research.js">solutions/03-career-research.js</a> — research and roadmap instructions</li>
+      <li><a href="../assignments/week-1/solutions/04-university-helpdesk.js">solutions/04-university-helpdesk.js</a> — university policy lookup</li>
+      <li><a href="../assignments/week-1/solutions/05-expense-assistant.js">solutions/05-expense-assistant.js</a> — spending totals and budget math</li>
+      <li><a href="../assignments/week-1/solutions/06-shopping-advisor.js">solutions/06-shopping-advisor.js</a> — catalogue, filters and stock</li>
+      <li><a href="../assignments/week-1/solutions/agent.js">solutions/agent.js</a> — orchestration, output extraction and source checks</li>
+      <li><a href="../assignments/week-1/solutions/tools.js">solutions/tools.js</a> — validated tool wrapper and execution logs</li>
+      <li><a href="../assignments/week-1/solutions/solutions.test.js">solutions/solutions.test.js</a> — scripted provider checks and tool assertions</li>
+      <li><a href="../assignments/week-1/solutions/verify-live.js">solutions/verify-live.js</a> — live provider scenario runner</li>
+      <li><a href="../studyPlanner/01-sdk-client.js">studyPlanner/01-sdk-client.js</a> — Gemini SDK teaching example</li>
+      <li><a href="../agents/customAgent.js">agents/customAgent.js</a> — custom tools teaching example</li>
+      <li><a href="../level3/study-pilot-ai/server/index.js">StudyPilot server/index.js</a> — Express and MongoDB</li>
+      <li><a href="../level3/study-pilot-ai/client/src/App.jsx">StudyPilot client/src/App.jsx</a> — React application routes</li>
+    </ul>
+    <p id="empty" hidden>No matching files.</p>
+  </section>
+
+  <section id="run">
+    <h2>Run and deploy</h2>
+    <pre><code>cd assignments/week-1/solutions
+npm ci
+cp .env.example .env
+npm test
+# Configure .env, then start the localhost service
+npm start
+# In a second terminal from the same directory
+npm run verify:live</code></pre>
+    <p>The submission uses local execution. A public deployment would require a hosting target, authentication, provider quotas, and managed secrets. See the <a href="../level3/study-pilot-ai/README.md">StudyPilot README</a> for its separate run commands.</p>
+  </section>
+
+  <section id="history">
+    <h2>Change log</h2>
+    <p><time datetime="2026-12-03">2026-12-03</time> — Added the six Week 1 APIs, shared validation, provider integration, local test evidence and the architecture guide. Live provider verification is pending credentials.</p>
+  </section>
+
+  <section id="glossary">
+    <h2>Glossary</h2>
+    <dl><dt>Agent</dt><dd>A model workflow that can select tools and use their results in its answer.</dd>
+      <dt>Tool</dt><dd>A structured capability such as looking up a policy or searching the web.</dd>
+      <dt>Zod</dt><dd>The runtime schema validator for requests and tool arguments.</dd>
+      <dt>Tavily</dt><dd>The external search provider used by the career and shopping workflows.</dd></dl>
+  </section>
+</main>
+<script>
+  const paths = [
+    ["POST /support/reply", "Gemini SDK receives the company policy, complaint and requested tone."],
+    ["POST /interview/evaluate", "ChatGoogle receives the rubric, interview context and candidate answer."],
+    ["POST /career/analyze", "The LangChain agent searches Tavily and plans from the returned role and location evidence."],
+    ["POST /helpdesk/chat", "The LangChain agent can look up one or several topics in the university policies."],
+    ["POST /expenses/chat", "The LangChain agent selects from four tools that calculate spending and budget figures in JavaScript."],
+    ["POST /shopping/chat", "The LangChain agent uses catalogue, filter and stock tools. Current market comparisons can also use Tavily."],
+  ];
+  const flow = document.querySelector("#flow");
+  const diagram = document.querySelector("#diagram");
+  const step = document.querySelector("#step");
+  const back = document.querySelector("#back");
+  const next = document.querySelector("#next");
+  let index = 0;
+  function renderFlow() {
+    const [route, handler] = paths[flow.selectedIndex];
+    const steps = [
+      ["Request", route + " receives a JSON payload."],
+      ["Validation", "Zod checks input and trims required strings."],
+      ["Model and tools", handler],
+      ["Response", "Express returns the final non-empty text in the response field."],
+    ];
+    diagram.replaceChildren(...steps.map(([label], position) => {
+      const item = document.createElement("li");
+      const marker = document.createElement("span");
+      marker.textContent = label;
+      if (position === index) marker.setAttribute("aria-current", "step");
+      item.append(marker);
+      return item;
+    }));
+    step.textContent = steps[index][1];
+    back.disabled = index === 0;
+    next.disabled = index === steps.length - 1;
+  }
+  flow.addEventListener("change", () => { index = 0; renderFlow(); });
+  back.addEventListener("click", () => { index--; renderFlow(); });
+  next.addEventListener("click", () => { index++; renderFlow(); });
+  renderFlow();
+
+  const filter = document.querySelector("#filter");
+  const files = [...document.querySelectorAll("#files li")];
+  filter.addEventListener("input", () => {
+    const query = filter.value.trim().toLowerCase();
+    files.forEach((file) => { file.hidden = !file.textContent.toLowerCase().includes(query); });
+    document.querySelector("#empty").hidden = files.some((file) => !file.hidden);
+  });
+</script>
+</html>
