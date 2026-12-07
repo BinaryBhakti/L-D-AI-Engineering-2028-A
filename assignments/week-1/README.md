@@ -63,4 +63,4 @@ Each problem includes a guided implementation section explaining what to use, wh
 
 ## Fork submission
 
-The [Week 1 solutions](solutions/README.md) contain all six Express endpoints, commands, and test evidence.
+The [Week 1 solutions](../../solutions/week-1/README.md) contain all six Express endpoints, commands, and test evidence.

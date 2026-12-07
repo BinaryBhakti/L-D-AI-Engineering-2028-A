@@ -30,9 +30,9 @@
   <section id="map">
     <h2>System map</h2>
     <h3>Week 1 submission</h3>
-    <div class="map"><a href="../assignments/week-1/solutions/README.md">HTTP client</a> →
-      <a href="../assignments/week-1/solutions/app.js">Express and Zod</a> →
-      <a href="../assignments/week-1/solutions/server.js">Route handlers</a> →
+    <div class="map"><a href="../solutions/week-1/README.md">HTTP client</a> →
+      <a href="../solutions/week-1/app.js">Express and Zod</a> →
+      <a href="../solutions/week-1/server.js">Route handlers</a> →
       <a href="#providers">Gemini and tools</a> → <a href="#flows">JSON response</a></div>
     <details id="providers"><summary>Provider and tool boundaries</summary>
       <ul>
@@ -85,18 +85,18 @@
     <label for="filter">Filter by file or responsibility</label>
     <input id="filter" type="search">
     <ul id="files">
-      <li><a href="../assignments/week-1/solutions/server.js">solutions/server.js</a> — provider configuration, endpoint wiring and listener</li>
-      <li><a href="../assignments/week-1/solutions/app.js">solutions/app.js</a> — validation and HTTP response contracts</li>
-      <li><a href="../assignments/week-1/solutions/01-customer-support.js">solutions/01-customer-support.js</a> — SDK and retailer policies</li>
-      <li><a href="../assignments/week-1/solutions/02-interview-evaluator.js">solutions/02-interview-evaluator.js</a> — scoring rubric and LangChain invoke</li>
-      <li><a href="../assignments/week-1/solutions/03-career-research.js">solutions/03-career-research.js</a> — research and roadmap instructions</li>
-      <li><a href="../assignments/week-1/solutions/04-university-helpdesk.js">solutions/04-university-helpdesk.js</a> — university policy lookup</li>
-      <li><a href="../assignments/week-1/solutions/05-expense-assistant.js">solutions/05-expense-assistant.js</a> — spending totals and budget math</li>
-      <li><a href="../assignments/week-1/solutions/06-shopping-advisor.js">solutions/06-shopping-advisor.js</a> — catalogue, filters and stock</li>
-      <li><a href="../assignments/week-1/solutions/agent.js">solutions/agent.js</a> — orchestration, output extraction and source checks</li>
-      <li><a href="../assignments/week-1/solutions/tools.js">solutions/tools.js</a> — validated tool wrapper and execution logs</li>
-      <li><a href="../assignments/week-1/solutions/solutions.test.js">solutions/solutions.test.js</a> — scripted provider checks and tool assertions</li>
-      <li><a href="../assignments/week-1/solutions/verify-live.js">solutions/verify-live.js</a> — live provider scenario runner</li>
+      <li><a href="../solutions/week-1/server.js">solutions/server.js</a> — provider configuration, endpoint wiring and listener</li>
+      <li><a href="../solutions/week-1/app.js">solutions/app.js</a> — validation and HTTP response contracts</li>
+      <li><a href="../solutions/week-1/01-customer-support.js">solutions/01-customer-support.js</a> — SDK and retailer policies</li>
+      <li><a href="../solutions/week-1/02-interview-evaluator.js">solutions/02-interview-evaluator.js</a> — scoring rubric and LangChain invoke</li>
+      <li><a href="../solutions/week-1/03-career-research.js">solutions/03-career-research.js</a> — research and roadmap instructions</li>
+      <li><a href="../solutions/week-1/04-university-helpdesk.js">solutions/04-university-helpdesk.js</a> — university policy lookup</li>
+      <li><a href="../solutions/week-1/05-expense-assistant.js">solutions/05-expense-assistant.js</a> — spending totals and budget math</li>
+      <li><a href="../solutions/week-1/06-shopping-advisor.js">solutions/06-shopping-advisor.js</a> — catalogue, filters and stock</li>
+      <li><a href="../solutions/week-1/agent.js">solutions/agent.js</a> — orchestration, output extraction and source checks</li>
+      <li><a href="../solutions/week-1/tools.js">solutions/tools.js</a> — validated tool wrapper and execution logs</li>
+      <li><a href="../solutions/week-1/solutions.test.js">solutions/solutions.test.js</a> — scripted provider checks and tool assertions</li>
+      <li><a href="../solutions/week-1/verify-live.js">solutions/verify-live.js</a> — live provider scenario runner</li>
       <li><a href="../studyPlanner/01-sdk-client.js">studyPlanner/01-sdk-client.js</a> — Gemini SDK teaching example</li>
       <li><a href="../agents/customAgent.js">agents/customAgent.js</a> — custom tools teaching example</li>
       <li><a href="../level3/study-pilot-ai/server/index.js">StudyPilot server/index.js</a> — Express and MongoDB</li>
@@ -107,7 +107,7 @@
 
   <section id="run">
     <h2>Run and deploy</h2>
-    <pre><code>cd assignments/week-1/solutions
+    <pre><code>cd solutions/week-1
 npm ci
 cp .env.example .env
 npm test
@@ -120,6 +120,7 @@ npm run verify:live</code></pre>
 
   <section id="history">
     <h2>Change log</h2>
+    <p><time datetime="2026-12-07">2026-12-07</time> — Moved Week 1 solutions to a top-level <code>solutions/week-1/</code> folder; future weeks go in <code>solutions/week-N/</code>.</p>
     <p><time datetime="2026-12-03">2026-12-03</time> — Added the six Week 1 APIs, shared validation, provider integration, local test evidence and the architecture guide. Live provider verification is pending credentials.</p>
   </section>
 
