@@ -4,9 +4,9 @@ One coding tutor, built in four labeled memory stages. `MEMORY` in `.env` select
 
 | Assignment | Code | Evidence |
 | --- | --- | --- |
-| [01 Memory-enabled tutor](../../assignments/week-3/01-memory-enabled-tutor.md) | [stateless](memory/1-stateless.js), [array](memory/2-array.js), [map](memory/3-map.js) | [model inputs at each stage](evidence/01-model-inputs.txt), [requests](evidence/http-and-database.jsonl) |
-| [02 Multi-conversation UI](../../assignments/week-3/02-multi-chat-frontend.md) | [client/main.jsx](client/main.jsx) | [chat A](evidence/02-chat-a.png), [chat B with a failed request](evidence/02-chat-b-error.png), [IDs sent](evidence/02-network-ids.json) |
-| [03 Persistent history](../../assignments/week-3/03-persistent-conversation-memory.md) | [mongo](memory/4-mongo.js), [models.js](models.js) | [requests and database records](evidence/http-and-database.jsonl) |
+| [01 Memory-enabled tutor](../../assignments/week-3/01-memory-enabled-tutor.md) | [stateless](memory/1-stateless.js), [array](memory/2-array.js), [map](memory/3-map.js) | [model inputs at each stage](evidence/01-model-inputs.txt), [requests](evidence/http-and-database.jsonl), [live answers](evidence/live-gemini.json) |
+| [02 Multi-conversation UI](../../assignments/week-3/02-multi-chat-frontend.md) | [client/main.jsx](client/main.jsx) | [chat A](evidence/02-chat-a.png), [chat B](evidence/02-chat-b.png), [chat B with a failed request](evidence/02-chat-b-error.png), [IDs sent](evidence/02-network-ids.json) |
+| [03 Persistent history](../../assignments/week-3/03-persistent-conversation-memory.md) | [mongo](memory/4-mongo.js), [models.js](models.js) | [requests and database records](evidence/http-and-database.jsonl), [live answers](evidence/live-gemini.json) |
 
 ## Run
 
@@ -31,13 +31,14 @@ npm run client         # second terminal, UI on http://localhost:5175
 | `GET /api/conversations` (mongo only) | 200, latest activity first |
 | `GET /api/conversations/:id/messages` (mongo only) | 200 in chronological order, or 404 |
 
-IDs need 1 to 100 letters, digits, hyphens or underscores. Errors: 400 invalid input, 502 model failure or empty reply, 500 database failure.
+IDs need 1 to 100 letters, digits, hyphens or underscores. Errors: 400 invalid input, 502 model failure, empty reply or no reply within 60 seconds, 500 database failure.
 
 ## Verification
 
 - `npm test` runs all four stages over HTTP with a real temporary MongoDB. It covers recall, isolation, clearing, failed turns, restart, write failure and a stopped database. `npm run trace` prints what the model receives at each in-memory stage.
 - The UI was checked in Chrome: two turns with one ID, a reply that arrived after switching chats, a failed request and a page refresh.
-- **The model was scripted in all of these.** They prove which messages are sent to the model, not how Gemini answers. A live check with a Gemini key is pending. Tell chat A you prefer JavaScript and chat B you prefer Python, then ask each which language you prefer.
+- Those checks use a scripted model, as do the failed-request screenshot and the list of IDs sent. They prove which messages are sent to the model.
+- On 2026-12-14 the stages ran against `gemini-3.5-flash-lite`: [live answers](evidence/live-gemini.json). Stateless forgot the language at once. Map recalled it, kept chats A and B apart, and forgot it after a server restart. MongoDB still recalled it after the restart. The chat A and chat B screenshots show real Gemini output.
 
 ## How memory works
 

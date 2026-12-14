@@ -23,12 +23,12 @@ export const shoppingTools = [
     (input) => byName(input).map(({ name, stock }) => ({ name, stock, available: stock > 0 }))),
   loggedTool("filter_products", "Filter store products by category, inclusive price ceiling in INR and optional minimum RAM in GB.",
     z.object({
-      category: nonEmpty,
+      category: z.enum(["laptop", "accessories"]),
       maxPrice: z.number().nonnegative().optional(),
       minRamGB: z.number().positive().optional(),
     }),
     ({ category, maxPrice = Infinity, minRamGB }) => products.filter((product) =>
-      product.category === category.toLowerCase() &&
+      product.category === category &&
       product.price <= maxPrice &&
       (minRamGB === undefined || Number.parseInt(product.ram, 10) >= minRamGB))),
 ];

@@ -164,3 +164,8 @@ test("blank or failed upstream, malformed JSON, and unavailable search", async (
   const failed = scriptedAgent(careerInstructions, [failedSearch], [[[web], "Unsupported claim"]], { requiresSearch: true });
   assert.match(await failed({ targetRole: "Developer" }), /no usable sources/);
 });
+
+test("the product filter tells the model which categories exist", async () => {
+  const filterProducts = shoppingTools.find(({ name }) => name === "filter_products");
+  await assert.rejects(filterProducts.invoke({ category: "laptops", maxPrice: 60000 }));
+});

@@ -86,7 +86,7 @@
       <li>The local operator manages provider credentials and starts the API. Any caller on the host can submit requests. The server binds to loopback and has no user accounts.</li>
       <li>The agents can read fictional policy, expense, and store records. Their tool definitions expose no mutation or purchase actions.</li>
       <li>Validated request data is sent to Gemini. Career and shopping can send model-generated search queries to Tavily. Use synthetic data for testing and review the providers’ handling rules for real data.</li>
-      <li>Week 1 stores no conversation history. Server logs record route failures and tool names without copying request text or secrets. The committed test evidence uses synthetic requests.</li>
+      <li>Week 1 stores no conversation history. Server logs record route failures with the error type and status, and tool names, without copying request text or secrets. The committed test evidence uses synthetic requests.</li>
       <li>Week 2 stores interview profiles, question sets, answers, feedback, rubrics, submissions and reviews in MongoDB. Anyone using the UI acts as the instructor and can approve a review.</li>
       <li>Week 3 stores conversations in process memory or MongoDB. A conversation ID separates histories but does not prove ownership, so any caller can list, read or clear every chat.</li>
       <li>Weeks 2 and 3 bind to loopback and have no accounts. StudyPilot listens on all interfaces. Use synthetic data.</li>
@@ -98,7 +98,7 @@
   <section id="limits">
     <h2>Limits and cost</h2>
     <p>Express uses its default 100 KB JSON body limit. Agents have a 16-step recursion limit and Tavily can return up to five results per call. A single agent request may use multiple Gemini calls and searches. Provider usage and quotas apply to the keys you supply. Local scripted tests make no paid calls. Search offers and model outputs can vary, and catalogue availability and prices are fictional.</p>
-    <p>In Weeks 2 and 3 each generate, review or chat request makes one Gemini request, plus any automatic retries. Study plans cover at most 30 days. Week 3 resends the whole conversation on every turn, so cost grows with its length and nothing trims it.</p>
+    <p>The Gemini free tier allowed 15 requests a minute when tested, so the live check scripts wait between calls. In Weeks 2 and 3 each generate, review or chat request makes one Gemini request, plus any automatic retries. Study plans cover at most 30 days. Week 3 resends the whole conversation on every turn, so cost grows with its length and nothing trims it.</p>
   </section>
 
   <section id="code">
@@ -165,7 +165,7 @@ git merge upstream/main</code></pre>
 
   <section id="history">
     <h2>Change log</h2>
-    <p><time datetime="2026-12-14">2026-12-14</time> — Merged the original course repository (Week 2 and 3 assignments, StudyPilot chat memory). Added StudyPilot plan preview and confirmation, the Week 2 interview and project review apps, and the Week 3 tutor with four memory stages. Tests use scripted models and a real MongoDB. Live Gemini verification is pending credentials.</p>
+    <p><time datetime="2026-12-14">2026-12-14</time> — Merged the original course repository (Week 2 and 3 assignments, StudyPilot chat memory). Added StudyPilot plan preview and confirmation, the Week 2 interview and project review apps, and the Week 3 tutor with four memory stages. Tests use scripted models and a real MongoDB. Live checks then passed for all three weeks against gemini-3.5-flash-lite and Tavily. They exposed a Week 1 product filter that accepted unknown categories, now fixed. Week 1 logs the error type and status of failed calls. Weeks 2 and 3 stop waiting for the model after 60 seconds and return 502.</p>
     <p><time datetime="2026-12-07">2026-12-07</time> — Moved Week 1 solutions to a top-level <code>solutions/week-1/</code> folder; future weeks go in <code>solutions/week-N/</code>.</p>
     <p><time datetime="2026-12-03">2026-12-03</time> — Added the six Week 1 APIs, shared validation, provider integration, local test evidence and the architecture guide. Live provider verification is pending credentials.</p>
   </section>

@@ -3,8 +3,8 @@
 | Assignment | Code | Evidence |
 | --- | --- | --- |
 | [01 Study plan generator](../../assignments/week-2/01-personalized-study-plan.md) | Extension of [StudyPilot](../../level3/study-pilot-ai/README.md), as the assignment asks | [requests](evidence/01-http.jsonl), [preview](evidence/01-preview.png), [stale preview](evidence/01-stale.png), [saved](evidence/01-saved.png) |
-| [02 Interview preparation](../../assignments/week-2/02-ai-interview-preparation.md) | [02-interview-prep](02-interview-prep) | [requests](evidence/02-03-http.jsonl), [saved feedback](evidence/02-review.png) |
-| [03 Project reviewer](../../assignments/week-2/03-ai-project-reviewer.md) | [03-project-reviewer](03-project-reviewer) | [requests](evidence/02-03-http.jsonl), [draft](evidence/03-draft.png), [approved](evidence/03-approved.png) |
+| [02 Interview preparation](../../assignments/week-2/02-ai-interview-preparation.md) | [02-interview-prep](02-interview-prep) | [requests](evidence/02-03-http.jsonl), [live answers](evidence/live-gemini.txt), [saved feedback](evidence/02-review.png) |
+| [03 Project reviewer](../../assignments/week-2/03-ai-project-reviewer.md) | [03-project-reviewer](03-project-reviewer) | [requests](evidence/02-03-http.jsonl), [live answers](evidence/live-gemini.txt), [draft](evidence/03-draft.png), [approved](evidence/03-approved.png) |
 
 Assignments 02 and 03 are separate modules with their own models, prompts, service, controllers and routes. They share one Express server, one React client and the helpers in `lib/`.
 
@@ -38,12 +38,13 @@ For Assignment 01, follow the StudyPilot README. Its new code is in `server/cont
 | `GET /api/submissions/:id/reviews` | | 200 |
 | `PATCH /api/reviews/:id/approve` | `{"finalFeedback":"..."}` | 200 |
 
-Errors use `{"error":"..."}`: 400 invalid input, 404 missing record, 409 already approved, 502 model failure or empty reply, 500 database failure.
+Errors use `{"error":"..."}`: 400 invalid input, 404 missing record, 409 already approved, 502 model failure, empty reply or no reply within 60 seconds, 500 database failure.
 
 ## Verification
 
-- `npm test` covers the API acceptance scenarios against a real temporary MongoDB, which is downloaded on the first run. **The model is scripted**, so these tests and the screenshots prove the application logic and what is sent to the model. They do not prove the quality of Gemini's answers.
-- `npm run verify:live` sends the scenarios that need a real model to a running server and prints the answers: Beginner against Advanced questions, correct and incorrect answers, and instruction overrides. It creates records in your database. **This is still pending, because no Gemini key was available.**
+- `npm test` covers the API acceptance scenarios against a real temporary MongoDB, which is downloaded on the first run. The model is scripted here, so these tests and the `.jsonl` files prove the application logic and what is sent to the model.
+- `npm run verify:live` sends the scenarios that need a real model to a running server and prints the answers: Beginner against Advanced questions, correct and incorrect answers, and instruction overrides. It creates records in your database and waits between calls because the free tier allows 15 requests a minute.
+- On 2026-12-14 these scenarios ran against `gemini-3.5-flash-lite`: [live answers](evidence/live-gemini.txt). The evaluator and the reviewer both ignored the override attempts, and the summary-only review reported missing evidence instead of inventing code. The screenshots also show real Gemini output.
 
 ## What the model does and what the code enforces
 

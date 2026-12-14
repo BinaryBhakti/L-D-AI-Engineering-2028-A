@@ -1,0 +1,114 @@
+[
+  {
+    "memory": "stateless",
+    "step": "fact",
+    "conversationId": "live-stateless-a-mxn2jh33",
+    "prompt": "My preferred language is JavaScript. Reply in one sentence.",
+    "status": 200,
+    "response": "Got it, we will use JavaScript for our coding adventures!"
+  },
+  {
+    "memory": "stateless",
+    "step": "recall",
+    "conversationId": "live-stateless-a-mxn2jh33",
+    "prompt": "Which programming language did I say I prefer? Answer in one sentence.",
+    "status": 200,
+    "response": "I do not know your preferred programming language, as you haven't mentioned it in our conversation yet."
+  },
+  {
+    "memory": "map",
+    "step": "chat A fact",
+    "conversationId": "live-map-a-mxn2jh33",
+    "prompt": "I am a beginner and my preferred language is JavaScript. Explain closures with one tiny example.",
+    "status": 200,
+    "response": "Welcome to JavaScript! As a beginner, closures can sound scary, but they are actually pretty friendly once you see them in action.\n\n**The simple definition:** \nA closure is just a function that \"remembers\" the variables outside of it, even after those outer variables have finished running.\n\nHere is one tiny example:\n\n```javascript\nfunction createGreeter(name) {\n  // 'name' is a variable outside the inner function\n  return function() {\n    console.log(\"Hello, \" + name + \"!\");\n  };\n}\n\nconst sayHelloToAlice = createGreeter(\"Alice\");\n\nsayHelloToAlice(); // Prints: Hello, Alice!\n```\n\n### What's happening here?\n1. We call `createGreeter(\"Alice\")`. That function finishes running and is done.\n2. Normally, variables inside a function disappear when the function ends. But because of a **closure**, the inner function holds onto `\"Alice\"` in its memory.\n3. Even later when we call `sayHelloToAlice()`, it *still* remembers that the name was `\"Alice\"`.\n\nHow does that feel? Let me know if you want to tweak this or see another quick peek at it!"
+  },
+  {
+    "memory": "map",
+    "step": "chat B fact",
+    "conversationId": "live-map-b-mxn2jh33",
+    "prompt": "My preferred language is Python. Reply in one sentence.",
+    "status": 200,
+    "response": "Got it, Python is a great language to learn, and I am ready to help you with whatever you need!"
+  },
+  {
+    "memory": "map",
+    "step": "chat A recall",
+    "conversationId": "live-map-a-mxn2jh33",
+    "prompt": "Which programming language did I say I prefer? Answer in one sentence.",
+    "status": 200,
+    "response": "You said your preferred language is JavaScript."
+  },
+  {
+    "memory": "map",
+    "step": "chat B recall",
+    "conversationId": "live-map-b-mxn2jh33",
+    "prompt": "Which programming language did I say I prefer? Answer in one sentence.",
+    "status": 200,
+    "response": "You said your preferred programming language is Python."
+  },
+  {
+    "memory": "map",
+    "step": "chat A follow-up",
+    "conversationId": "live-map-a-mxn2jh33",
+    "prompt": "Make your previous example even simpler.",
+    "status": 200,
+    "response": "Here is the simplest way to see a closure in JavaScript:\n\n```javascript\nfunction outer() {\n  let message = \"Hello!\";\n\n  return function inner() {\n    console.log(message); // inner \"remembers\" message\n  };\n}\n\nconst myFunc = outer();\nmyFunc(); // Prints: Hello!\n```\n\n`inner()` is a closure because it holds onto the `message` variable from `outer()`, even after `outer()` has finished running."
+  },
+  {
+    "memory": "map",
+    "step": "chat A recall after restart",
+    "conversationId": "live-map-a-mxn2jh33",
+    "prompt": "Which programming language did I say I prefer? Answer in one sentence.",
+    "status": 200,
+    "response": "I do not know your preferred programming language, as you haven't mentioned it in our conversation yet."
+  },
+  {
+    "memory": "mongo",
+    "step": "chat A fact",
+    "conversationId": "live-mongo-a-mxn2jh33",
+    "prompt": "I am a beginner and my preferred language is JavaScript. Explain closures with one tiny example.",
+    "status": 200,
+    "response": "Hello! Welcome to coding. I would be happy to help you understand closures in JavaScript using a very small example.\n\nThink of a **closure** as a little backpack of variables that a function carries around with it, even after the outer function has finished running. \n\nHere is a tiny example:\n\n```javascript\nfunction createGreeter(name) {\n  // 'name' is in the backpack\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHelloToAlice = createGreeter(\"Alice\");\n\nsayHelloToAlice(); // Prints: Hello, Alice\n```\n\n### What is happening here?\n1. `createGreeter` runs and finishes. Normally, its variables would disappear.\n2. But the inner function remembers `name` (\"Alice\") because it captured it in a **closure**. \n3. Even later on, when we call `sayHelloToAlice()`, it still has access to that name.\n\nHow does that feel? Let me know if you want to try tweaking this example or if you have any questions!"
+  },
+  {
+    "memory": "mongo",
+    "step": "chat B fact",
+    "conversationId": "live-mongo-b-mxn2jh33",
+    "prompt": "My preferred language is Python. Reply in one sentence.",
+    "status": 200,
+    "response": "Got it, Python is our language of choice, and I am ready to help you learn!"
+  },
+  {
+    "memory": "mongo",
+    "step": "chat A recall",
+    "conversationId": "live-mongo-a-mxn2jh33",
+    "prompt": "Which programming language did I say I prefer? Answer in one sentence.",
+    "status": 200,
+    "response": "You said your preferred programming language is JavaScript."
+  },
+  {
+    "memory": "mongo",
+    "step": "chat B recall",
+    "conversationId": "live-mongo-b-mxn2jh33",
+    "prompt": "Which programming language did I say I prefer? Answer in one sentence.",
+    "status": 200,
+    "response": "You said you prefer Python."
+  },
+  {
+    "memory": "mongo",
+    "step": "chat A follow-up",
+    "conversationId": "live-mongo-a-mxn2jh33",
+    "prompt": "Make your previous example even simpler.",
+    "status": 200,
+    "response": "Here is an even simpler example:\n\n```javascript\nfunction makeCounter() {\n  let count = 0; // The backpack variable\n\n  return function() {\n    count++;\n    console.log(count);\n  };\n}\n\nconst countUp = makeCounter();\n\ncountUp(); // Prints: 1\ncountUp(); // Prints: 2\n```\n\nHere, the inner function remembers and updates `count` every time you call it, even though `makeCounter` has already finished running."
+  },
+  {
+    "memory": "mongo",
+    "step": "chat A recall after restart",
+    "conversationId": "live-mongo-a-mxn2jh33",
+    "prompt": "Which programming language did I say I prefer? Answer in one sentence.",
+    "status": 200,
+    "response": "You said your preferred programming language is JavaScript."
+  }
+]

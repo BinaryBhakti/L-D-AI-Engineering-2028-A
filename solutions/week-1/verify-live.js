@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
+import { setTimeout as wait } from "node:timers/promises";
 import { scenarios } from "./scenarios.js";
 
 const base = process.argv[2] ?? "http://127.0.0.1:3000";
 let failures = 0;
 for (const [path, cases] of Object.entries(scenarios)) {
   for (const [name, request, expected] of cases) {
+    // The Gemini free tier allows 15 requests a minute and one agent answer can use several.
+    if (expected) await wait(13_000);
     try {
       const res = await fetch(base + path, {
         method: "POST",

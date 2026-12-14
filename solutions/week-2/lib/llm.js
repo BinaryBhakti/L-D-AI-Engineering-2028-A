@@ -13,7 +13,7 @@ export async function generateText(model, system, data) {
     answer = (await model.invoke([
       { role: "system", content: system },
       { role: "user", content: JSON.stringify(data) },
-    ])).text?.trim();
+    ], { signal: AbortSignal.timeout(60_000) })).text?.trim();
   } catch (error) {
     console.error("[model]", error.name);
   }

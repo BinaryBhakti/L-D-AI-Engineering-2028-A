@@ -28,7 +28,7 @@ export const chat = (model, memory) => async (req, res) => {
 
   let response;
   try {
-    response = (await model.invoke(messages)).text?.trim();
+    response = (await model.invoke(messages, { signal: AbortSignal.timeout(60_000) })).text?.trim();
   } catch (error) {
     console.error("[model]", error.name);
   }

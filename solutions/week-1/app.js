@@ -37,8 +37,8 @@ export function createApp(handlers) {
         if (typeof response === "string" && response.trim()) {
           return res.json({ response: response.trim() });
         }
-      } catch {
-        console.error(`[upstream] ${path} failed`);
+      } catch (error) {
+        console.error(`[upstream] ${path} failed`, error.name, error.status ?? "");
       }
       return res.status(502).json({ error: "AI service failed to provide a reply." });
     });

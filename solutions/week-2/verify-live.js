@@ -1,7 +1,10 @@
 // Runs the acceptance scenarios that need a real model against a running server. Read the printed answers yourself.
+import { setTimeout as wait } from "node:timers/promises";
+
 const base = process.argv[2] ?? "http://127.0.0.1:3002/api";
 
 async function post(scenario, path, body) {
+  await wait(4_500); // The Gemini free tier allows 15 requests a minute.
   const res = await fetch(base + path, {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
     signal: AbortSignal.timeout(90_000),
