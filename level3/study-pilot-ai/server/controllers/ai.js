@@ -3,13 +3,14 @@ import { STUDY_ASSISTANT_SYSTEM_PROMPT } from "../prompts/ChatSystemPrompt.js";
 import StudyGoal from "../models/StudyGoal.js";
 import StudyPlan from "../models/StudyPlan.js";
 import { generateStudyPlan } from "../services/planner.service.js";
+import { getHistory, addMessage } from "../services/memory.service.js";
 
 
 
 
 export async function generatePlan(req, res) {
-   // Identify the goal
-    try {
+  // Identify the goal
+  try {
 
     // Step 1 — Extract goal ID
     const { goalId } = req.body ?? {};
@@ -87,7 +88,7 @@ export async function generatePlan(req, res) {
       error: "Failed to generate study plan",
     });
   }
-   
+
 
 
 
@@ -111,7 +112,9 @@ export async function generatePlan(req, res) {
 
 export async function chat(req, res) {
   // Extract the user's prompt.
-  const { prompt } = req.body ?? {};
+  const { prompt , conversationId } = req.body ?? {};
+
+  const userMessage = prompt
 
   // STEP 3 — Validate incoming input.
   if (typeof prompt !== "string" || !prompt.trim()) {
@@ -122,18 +125,28 @@ export async function chat(req, res) {
 
   try {
     // STEP 4 — Send the prompt to Gemini through LangChain.
-     const messages = [
-        {role : 'system' , content :STUDY_ASSISTANT_SYSTEM_PROMPT  },
-        {role :"user" , content :prompt }
-     ]
+    let history = getHistory(conversationId)
+
+    const messages = [
+      { role: 'system', content: STUDY_ASSISTANT_SYSTEM_PROMPT },
+      ...history,
+      { role: "user", content: prompt }
+    ]
+
+
 
 
     const result = await llm.invoke(messages);
 
 
 
+
+
     // STEP 5 — Extract the generated text.
     const answer = result.text ?? "";
+
+    addMessage(conversationId , 'user', userMessage)
+    addMessage(conversationId , 'system', answer)
 
     // STEP 6 — Return the response to the client.
     return res.json({
@@ -148,3 +161,6 @@ export async function chat(req, res) {
     });
   }
 }
+
+// Identify the Gaps
+
