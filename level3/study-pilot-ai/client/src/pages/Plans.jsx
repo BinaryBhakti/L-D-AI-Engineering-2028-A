@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PlanPreview from "./PlanPreview.jsx";
 export default function Plans({ goals, plans, run }) {
   const [goalId, setGoal] = useState(""),
     [title, setTitle] = useState(""),
@@ -82,27 +83,15 @@ export default function Plans({ goals, plans, run }) {
           </label>
           <div className="actions">
             <button>{editing ? "Save changes" : "Save plan"}</button>
-            {editing ? (
+            {editing && (
               <button type="button" className="secondary" onClick={reset}>
                 Cancel
-              </button>
-            ) : (
-               <button
-                type="button"
-                className="secondary"
-                disabled={!goalId}
-                onClick={() =>
-                  run("/plans/generate", "POST", {
-                    goalId,
-                  })
-                }
-              >
-                ✨ Generate with AI
               </button>
             )}
           </div>
         </form>
       </section>
+      <PlanPreview goals={goals} run={run} />
       <div className="cards">
         {plans.map((p) => {
           const total = p.tasks.length,

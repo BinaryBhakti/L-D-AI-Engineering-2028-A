@@ -20,7 +20,7 @@
 </style>
 <main>
   <h1>AI Engineering repository architecture</h1>
-  <p>This course repository contains SDK and agent examples, a StudyPilot starter, and a Week 1 submission with six JSON APIs.</p>
+  <p>This course repository contains SDK and agent examples, the StudyPilot app, and submissions for Weeks 1 to 3. The original course repository is the <code>upstream</code> remote.</p>
   <nav aria-label="Guide sections">
     <a href="#map">System map</a><a href="#flows">Flows</a><a href="#permissions">Roles and privacy</a>
     <a href="#limits">Limits and cost</a><a href="#code">Code map</a><a href="#run">Run and deploy</a>
@@ -41,6 +41,20 @@
         <li>Career, helpdesk, expenses, and shopping use LangChain agents. Career and shopping can use Tavily. Helpdesk, expenses, and shopping can call their own read-only local tools.</li>
       </ul>
     </details>
+    <h3>Week 2 submission</h3>
+    <div class="map"><a href="../level3/study-pilot-ai/client/src/pages/PlanPreview.jsx">StudyPilot plan preview</a> →
+      <a href="../level3/study-pilot-ai/server/controllers/planPreview.js">Preview and confirm</a> → Gemini and MongoDB</div>
+    <div class="map"><a href="../solutions/week-2/client/main.jsx">React client</a> →
+      <a href="../solutions/week-2/app.js">Express</a> →
+      <a href="../solutions/week-2/02-interview-prep/controllers.js">Interview preparation</a> and
+      <a href="../solutions/week-2/03-project-reviewer/controllers.js">Project reviewer</a> → Gemini and MongoDB</div>
+    <h3>Week 3 submission</h3>
+    <div class="map"><a href="../solutions/week-3/client/main.jsx">React chat list</a> →
+      <a href="../solutions/week-3/controllers.js">Tutor API</a> → one memory stage:
+      <a href="../solutions/week-3/memory/1-stateless.js">stateless</a>
+      <a href="../solutions/week-3/memory/2-array.js">array</a>
+      <a href="../solutions/week-3/memory/3-map.js">map</a>
+      <a href="../solutions/week-3/memory/4-mongo.js">mongo</a> → Gemini</div>
     <h3>Other coursework</h3>
     <div class="map">
       <a href="../notes/README.md">Course notes</a>
@@ -56,12 +70,14 @@
     <select id="flow">
       <option>Customer support</option><option>Interview feedback</option><option>Career research</option>
       <option>University helpdesk</option><option>Expense assistant</option><option>Shopping advisor</option>
+      <option>Study plan preview and confirm</option><option>Interview answer review</option>
+      <option>Project review and approval</option><option>Tutor chat with memory</option>
     </select>
     <ol class="flow" id="diagram" aria-label="Request steps"></ol>
     <p id="step" aria-live="polite"></p>
     <button id="back" type="button">Previous step</button>
     <button id="next" type="button">Next step</button>
-    <p>Bad fields stop at validation with HTTP 400. Failed or empty AI output returns HTTP 502.</p>
+    <p>Bad fields stop at validation with HTTP 400. Failed or empty AI output returns HTTP 502 and saves nothing. In Weeks 2 and 3, missing records return 404, stale previews and repeat approvals return 409, and database failures return 500.</p>
   </section>
 
   <section id="permissions">
@@ -71,13 +87,18 @@
       <li>The agents can read fictional policy, expense, and store records. Their tool definitions expose no mutation or purchase actions.</li>
       <li>Validated request data is sent to Gemini. Career and shopping can send model-generated search queries to Tavily. Use synthetic data for testing and review the providers’ handling rules for real data.</li>
       <li>Week 1 stores no conversation history. Server logs record route failures and tool names without copying request text or secrets. The committed test evidence uses synthetic requests.</li>
-      <li>The separate StudyPilot starter stores goals and plans in its configured MongoDB database and is designed for local single-user operation.</li>
+      <li>Week 2 stores interview profiles, question sets, answers, feedback, rubrics, submissions and reviews in MongoDB. Anyone using the UI acts as the instructor and can approve a review.</li>
+      <li>Week 3 stores conversations in process memory or MongoDB. A conversation ID separates histories but does not prove ownership, so any caller can list, read or clear every chat.</li>
+      <li>Weeks 2 and 3 bind to loopback and have no accounts. StudyPilot listens on all interfaces. Use synthetic data.</li>
+      <li>Student text is sent as user-message data and never enters a system prompt. Instructor rubrics do enter the system prompt.</li>
+      <li>The separate StudyPilot app stores goals and plans in its configured MongoDB database and is designed for local single-user operation.</li>
     </ul>
   </section>
 
   <section id="limits">
     <h2>Limits and cost</h2>
     <p>Express uses its default 100 KB JSON body limit. Agents have a 16-step recursion limit and Tavily can return up to five results per call. A single agent request may use multiple Gemini calls and searches. Provider usage and quotas apply to the keys you supply. Local scripted tests make no paid calls. Search offers and model outputs can vary, and catalogue availability and prices are fictional.</p>
+    <p>In Weeks 2 and 3 each generate, review or chat request makes one Gemini request, plus any automatic retries. Study plans cover at most 30 days. Week 3 resends the whole conversation on every turn, so cost grows with its length and nothing trims it.</p>
   </section>
 
   <section id="code">
@@ -97,6 +118,20 @@
       <li><a href="../solutions/week-1/tools.js">solutions/tools.js</a> — validated tool wrapper and execution logs</li>
       <li><a href="../solutions/week-1/solutions.test.js">solutions/solutions.test.js</a> — scripted provider checks and tool assertions</li>
       <li><a href="../solutions/week-1/verify-live.js">solutions/verify-live.js</a> — live provider scenario runner</li>
+      <li><a href="../solutions/week-2/README.md">week-2/README.md</a> — Week 2 API, evidence and explanations</li>
+      <li><a href="../solutions/week-2/lib/llm.js">week-2/lib/llm.js</a> — model configuration and the shared text call</li>
+      <li><a href="../solutions/week-2/lib/http.js">week-2/lib/http.js</a> — shared validators and error responses</li>
+      <li><a href="../solutions/week-2/02-interview-prep/controllers.js">week-2/02-interview-prep</a> — profiles, question sets and answer reviews</li>
+      <li><a href="../solutions/week-2/03-project-reviewer/controllers.js">week-2/03-project-reviewer</a> — rubrics, submissions, drafts and approval</li>
+      <li><a href="../solutions/week-2/week2.test.js">week-2/week2.test.js</a> — API tests with a temporary MongoDB</li>
+      <li><a href="../solutions/week-2/verify-live.js">week-2/verify-live.js</a> — scenarios that need a real model</li>
+      <li><a href="../solutions/week-3/README.md">week-3/README.md</a> — Week 3 API, evidence and limits</li>
+      <li><a href="../solutions/week-3/controllers.js">week-3/controllers.js</a> — chat, clear, list and history handlers</li>
+      <li><a href="../solutions/week-3/memory/4-mongo.js">week-3/memory</a> — the four memory stages</li>
+      <li><a href="../solutions/week-3/trace.js">week-3/trace.js</a> — prints model inputs for each in-memory stage</li>
+      <li><a href="../solutions/week-3/week3.test.js">week-3/week3.test.js</a> — tests for all four stages</li>
+      <li><a href="../level3/study-pilot-ai/server/controllers/planPreview.js">StudyPilot planPreview.js</a> — plan preview and confirmation</li>
+      <li><a href="../level3/study-pilot-ai/server/services/planDays.js">StudyPilot planDays.js</a> — inclusive day count and limits</li>
       <li><a href="../studyPlanner/01-sdk-client.js">studyPlanner/01-sdk-client.js</a> — Gemini SDK teaching example</li>
       <li><a href="../agents/customAgent.js">agents/customAgent.js</a> — custom tools teaching example</li>
       <li><a href="../level3/study-pilot-ai/server/index.js">StudyPilot server/index.js</a> — Express and MongoDB</li>
@@ -115,11 +150,22 @@ npm test
 npm start
 # In a second terminal from the same directory
 npm run verify:live</code></pre>
+    <p>Weeks 2 and 3 each have an API and a React client. Run the same commands from <code>solutions/week-2</code> or <code>solutions/week-3</code>:</p>
+    <pre><code>npm ci
+npm test
+cp .env.example .env
+# Configure .env, then start the API and the client in two terminals
+npm start
+npm run client
+# Pull new assignments from the original course repository
+git fetch upstream
+git merge upstream/main</code></pre>
     <p>The submission uses local execution. A public deployment would require a hosting target, authentication, provider quotas, and managed secrets. See the <a href="../level3/study-pilot-ai/README.md">StudyPilot README</a> for its separate run commands.</p>
   </section>
 
   <section id="history">
     <h2>Change log</h2>
+    <p><time datetime="2026-12-14">2026-12-14</time> — Merged the original course repository (Week 2 and 3 assignments, StudyPilot chat memory). Added StudyPilot plan preview and confirmation, the Week 2 interview and project review apps, and the Week 3 tutor with four memory stages. Tests use scripted models and a real MongoDB. Live Gemini verification is pending credentials.</p>
     <p><time datetime="2026-12-07">2026-12-07</time> — Moved Week 1 solutions to a top-level <code>solutions/week-1/</code> folder; future weeks go in <code>solutions/week-N/</code>.</p>
     <p><time datetime="2026-12-03">2026-12-03</time> — Added the six Week 1 APIs, shared validation, provider integration, local test evidence and the architecture guide. Live provider verification is pending credentials.</p>
   </section>
@@ -129,6 +175,10 @@ npm run verify:live</code></pre>
     <dl><dt>Agent</dt><dd>A model workflow that can select tools and use their results in its answer.</dd>
       <dt>Tool</dt><dd>A structured capability such as looking up a policy or searching the web.</dd>
       <dt>Zod</dt><dd>The runtime schema validator for requests and tool arguments.</dd>
+      <dt>Goal version</dt><dd>The goal's last update time, returned with a plan preview and checked when the plan is saved.</dd>
+      <dt>Stale preview</dt><dd>A plan preview whose goal was edited afterwards. Saving it returns HTTP 409.</dd>
+      <dt>Turn</dt><dd>One user message and the assistant's reply, stored together after the reply succeeds.</dd>
+      <dt>Upsert</dt><dd>A database write that updates a record or creates it when it does not exist.</dd>
       <dt>Tavily</dt><dd>The external search provider used by the career and shopping workflows.</dd></dl>
   </section>
 </main>
@@ -140,6 +190,31 @@ npm run verify:live</code></pre>
     ["POST /helpdesk/chat", "The LangChain agent can look up one or several topics in the university policies."],
     ["POST /expenses/chat", "The LangChain agent selects from four tools that calculate spending and budget figures in JavaScript."],
     ["POST /shopping/chat", "The LangChain agent uses catalogue, filter and stock tools. Current market comparisons can also use Tavily."],
+    ["POST /api/plans/preview", null, [
+      ["Preview request", "The client sends only a goal ID."],
+      ["Goal and dates", "The server loads the goal and calculates days and hours. Past deadlines and plans over 30 days stop here."],
+      ["Gemini draft", "The planner writes a plan. Nothing is saved."],
+      ["Student edits", "The student edits, regenerates or approves the draft."],
+      ["Confirm", "POST /api/plans/confirm checks the goal version and dates again, then saves the plan without calling Gemini."],
+    ]],
+    ["POST /api/practice/review", null, [
+      ["Request", "The client sends a profile ID, a question and an answer."],
+      ["Profile lookup", "The saved role, level and topics are loaded from MongoDB."],
+      ["Evaluator", "Gemini receives the evaluator rules as the system prompt and the answer as data."],
+      ["Save", "A non-empty evaluation is stored and shown in the feedback history."],
+    ]],
+    ["POST /api/submissions/:id/reviews", null, [
+      ["Draft request", "The server loads the submission and its rubric."],
+      ["Gemini draft", "The rubric goes in the system prompt. The submission goes in the user message as untrusted evidence."],
+      ["Saved draft", "The review is stored with the status draft."],
+      ["Approval", "The instructor edits and approves. PATCH /api/reviews/:id/approve stores the final text separately, once."],
+    ]],
+    ["POST /api/tutor/chat", null, [
+      ["Request", "The client sends a conversation ID and a prompt."],
+      ["History", "The selected memory stage returns the messages for that ID."],
+      ["Gemini", "The model receives the system prompt, the history and the new prompt, in that order."],
+      ["Store the turn", "After a successful reply, the question and answer are stored together and the reply is returned."],
+    ]],
   ];
   const flow = document.querySelector("#flow");
   const diagram = document.querySelector("#diagram");
@@ -148,8 +223,8 @@ npm run verify:live</code></pre>
   const next = document.querySelector("#next");
   let index = 0;
   function renderFlow() {
-    const [route, handler] = paths[flow.selectedIndex];
-    const steps = [
+    const [route, handler, customSteps] = paths[flow.selectedIndex];
+    const steps = customSteps ?? [
       ["Request", route + " receives a JSON payload."],
       ["Validation", "Zod checks input and trims required strings."],
       ["Model and tools", handler],

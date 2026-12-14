@@ -1,0 +1,58 @@
+
+=== stateless
+chat-a -> model input
+    system: <tutor prompt>
+    user: My preferred language is JavaScript.
+chat-b -> model input
+    system: <tutor prompt>
+    user: My preferred language is Python.
+chat-a -> model input
+    system: <tutor prompt>
+    user: Which language do I prefer?
+chat-b -> model input
+    system: <tutor prompt>
+    user: Which language do I prefer?
+
+=== array
+chat-a -> model input
+    system: <tutor prompt>
+    user: My preferred language is JavaScript.
+chat-b -> model input
+    system: <tutor prompt>
+    user: My preferred language is JavaScript.
+    assistant: Noted.
+    user: My preferred language is Python.
+chat-a -> model input
+    system: <tutor prompt>
+    user: My preferred language is JavaScript.
+    assistant: Noted.
+    user: My preferred language is Python.
+    assistant: Noted.
+    user: Which language do I prefer?
+chat-b -> model input
+    system: <tutor prompt>
+    user: My preferred language is JavaScript.
+    assistant: Noted.
+    user: My preferred language is Python.
+    assistant: Noted.
+    user: Which language do I prefer?
+    assistant: Noted.
+    user: Which language do I prefer?
+
+=== map
+chat-a -> model input
+    system: <tutor prompt>
+    user: My preferred language is JavaScript.
+chat-b -> model input
+    system: <tutor prompt>
+    user: My preferred language is Python.
+chat-a -> model input
+    system: <tutor prompt>
+    user: My preferred language is JavaScript.
+    assistant: Noted.
+    user: Which language do I prefer?
+chat-b -> model input
+    system: <tutor prompt>
+    user: My preferred language is Python.
+    assistant: Noted.
+    user: Which language do I prefer?

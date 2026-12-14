@@ -3,6 +3,7 @@ import { STUDY_ASSISTANT_SYSTEM_PROMPT } from "../prompts/ChatSystemPrompt.js";
 import StudyGoal from "../models/StudyGoal.js";
 import StudyPlan from "../models/StudyPlan.js";
 import { generateStudyPlan } from "../services/planner.service.js";
+import { planDays, planDaysError } from "../services/planDays.js";
 import { getHistory, addMessage } from "../services/memory.service.js";
 
 
@@ -34,30 +35,9 @@ export async function generatePlan(req, res) {
     }
 
     // Step 4 — Calculate available days
-    const today = new Date();
-    today.setUTCHours(0, 0, 0, 0);
-
-    const deadline = new Date(goal.deadline);
-    deadline.setUTCHours(0, 0, 0, 0);
-
-    const days =
-      Math.round(
-        (deadline - today) /
-        (1000 * 60 * 60 * 24)
-      ) + 1;
-
-    if (days <= 0) {
-      return res.status(400).json({
-        error: "Study goal deadline has already passed",
-      });
-    }
-
-    // Keep the initial demo within the output budget
-    if (days > 30) {
-      return res.status(400).json({
-        error: "AI plans currently support up to 30 days",
-      });
-    }
+    const days = planDays(goal.deadline);
+    const dateError = planDaysError(days);
+    if (dateError) return res.status(400).json({ error: dateError });
 
     // Step 5 — Generate study plan using AI
     const generatedPlan = await generateStudyPlan(

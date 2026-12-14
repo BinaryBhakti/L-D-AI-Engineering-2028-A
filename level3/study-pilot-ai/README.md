@@ -24,6 +24,15 @@ GET/POST /api/plans; GET/PATCH/DELETE /api/plans/:id
 POST /api/plans/generate (body: goalId) — intentionally returns 501
 POST /api/ai/chat (body: prompt) — intentionally returns 501
 
+## Week 2 Assignment 01: AI plan preview and confirmation
+- POST /api/plans/preview (body: goalId) returns days, availableHours, goalVersion and generatedPlan. It never writes to MongoDB.
+- POST /api/plans/confirm (body: goalId, goalVersion, generatedPlan) saves the student-approved draft with source ai. It does not call Gemini.
+- Errors: 400 malformed input or unusable deadline, 404 unknown goal, 409 goal edited after the preview, 502 model failure or empty output, 500 database failure.
+- Open Plans, pick a goal under "AI study plan", then preview, regenerate, edit and save.
+- Run the tests with `npm test` in server. They use a temporary MongoDB and a scripted model, so no Gemini key is needed.
+
+Explanation and evidence: [solutions/week-2](../../solutions/week-2/README.md).
+
 ## Live coding boundaries
 server/controllers/ai.js contains the two TODO handlers. Add Gemini and LangChain dependencies, create a reusable LLM service, build prompts, generate a plan and persist it with source ai. Chat should return an object with response text. Plan generation should return the saved plan. The UI is already wired to both endpoints.
 Class 4: conversation memory, context retrieval and tools. Do not add them in Class 3.
