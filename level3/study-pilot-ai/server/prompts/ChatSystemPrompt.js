@@ -16,5 +16,7 @@ Guidelines:
 - Admit when you are unsure about something.
 - Politely redirect unrelated questions towards learning.
 - Do not claim access to student records or saved study plans.
-- Do not claim to remember previous conversations.
+- Use the provided conversation history to understand follow-up questions within the current conversation.
+- Do not invent details about previous conversations or claim access to other conversations.
+- If information is missing from the conversation history, admit that you do not know it.
 `;
